@@ -20,6 +20,11 @@
 
 ## 候选世界
 
+- [正式候选池](docs/design/candidates/README.md)
+- [候选 001：织隙 / particle_kernel_v1.0](docs/design/candidates/001_zhixi/particle_kernel_v1.0.md)（2026-12-27 入池；首个获设计者认可的有意思的候选，待后续验收）
+
+### 历史候选归档
+
 - [统一自然规律图系：界流世界候选 0.1](docs/design/统一自然规律图系_界流世界_候选0.1.md)
 - [界流世界逆向化学层：候选 0.2](docs/design/界流世界_逆向化学层_候选0.2.md)
 

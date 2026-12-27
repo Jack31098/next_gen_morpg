@@ -1,0 +1,95 @@
+{
+  "scope": "Static/algebraic checks only; no world or device trajectory",
+  "checks": {
+    "gravity_derivative": true,
+    "gravity_cutoff_potential": 0.0,
+    "gravity_cutoff_derivative": 0.0,
+    "gravity_slab_integral_error": 1.1102230246251565e-16,
+    "texture_force_gradient_max_error": 1.8546386648665703e-10,
+    "texture_torque_gradient_max_error": 7.41882701105201e-11,
+    "texture_net_force_norm": 1.2874406620843793e-16,
+    "texture_total_torque_norm": 9.103683524287e-17,
+    "texture_rotation_translation_energy_error": 4.440892098500626e-16,
+    "texture_rotation_force_max_error": 1.6653345369377348e-15,
+    "particle_reindexing_energy_error": 0.0,
+    "particle_reindexing_force_max_error": 1.6653345369377348e-16,
+    "ring_equilibrium_vertical_gradient": 0.0,
+    "fixed_ring_translation_hessian_eigenvalues": [
+      0.0704,
+      0.0704,
+      0.1216
+    ],
+    "texture_halfspace_field_derivative": true,
+    "fixed_halfspace_hover_samples": [
+      {
+        "height_over_texture_range": 0.1,
+        "surface_lift_to_weight_required": 1.3155195879862398
+      },
+      {
+        "height_over_texture_range": 0.2,
+        "surface_lift_to_weight_required": 1.950158512478427
+      },
+      {
+        "height_over_texture_range": 0.3,
+        "surface_lift_to_weight_required": 3.320098316984498
+      },
+      {
+        "height_over_texture_range": 0.4,
+        "surface_lift_to_weight_required": 6.693257520199745
+      },
+      {
+        "height_over_texture_range": 0.5,
+        "surface_lift_to_weight_required": 16.797641932590025
+      },
+      {
+        "height_over_texture_range": 0.6,
+        "surface_lift_to_weight_required": 57.20215429500062
+      },
+      {
+        "height_over_texture_range": 0.7,
+        "surface_lift_to_weight_required": 311.4298778135945
+      }
+    ],
+    "fixed_halfspace_hover_roots": [
+      {
+        "surface_lift_to_weight": 1.1,
+        "stable_height_over_texture_range": 0.03965410083937759
+      },
+      {
+        "surface_lift_to_weight": 1.5,
+        "stable_height_over_texture_range": 0.13708094824270206
+      },
+      {
+        "surface_lift_to_weight": 2.0,
+        "stable_height_over_texture_range": 0.20545438585850567
+      },
+      {
+        "surface_lift_to_weight": 3.0,
+        "stable_height_over_texture_range": 0.282994310365542
+      },
+      {
+        "surface_lift_to_weight": 4.0,
+        "stable_height_over_texture_range": 0.3293226015543002
+      },
+      {
+        "surface_lift_to_weight": 8.0,
+        "stable_height_over_texture_range": 0.42164411770452037
+      }
+    ],
+    "reaction_energy_error": 1.27675647831893e-15,
+    "reaction_linear_momentum_error": 4.440892098500626e-16,
+    "reaction_angular_momentum_error": 6.955527313080394e-16,
+    "reaction_reversal_error": 0.0,
+    "reaction_rate_jacobian_identity_error": 0.0,
+    "active_instantaneous_energy_identity_error": 0.0,
+    "zero_gate_zero_output_at_nonzero_energy": 0.0,
+    "zero_energy_derivative_nonnegative": true
+  },
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0"
+  },
+  "status": "All listed assertions passed. No dynamic stability claim is made."
+}
