@@ -1,0 +1,168 @@
+{
+  "document": "particle_kernel_v1.1.md",
+  "check_suite_version": "1.1",
+  "release_date": "2026-12-30",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0"
+  },
+  "summary": {
+    "checks": 14,
+    "passed": 14,
+    "failed": 0
+  },
+  "limitations": [
+    "未执行颗粒世界或几何场时间演化。",
+    "未证明虫洞稳定、拓扑成核、曲速巡航或高能门槛。",
+    "v1.0 支持脚本未随本次上传，未声称重跑其历史结果。"
+  ],
+  "results": [
+    {
+      "id": "G01",
+      "title": "球对称测试喉道曲率不变量",
+      "passed": true,
+      "details": {
+        "K_squared": "12*a**4/(a**2 + z**2)**4"
+      },
+      "evidence_scope": "指定三维空间度量的符号恒等式，不是场方程解。"
+    },
+    {
+      "id": "G02",
+      "title": "测试喉道弯曲能积分",
+      "passed": true,
+      "details": {
+        "numeric": 513.9663797140678,
+        "analytic": 513.966379714068,
+        "absolute_error": 2.2737367544323206e-13,
+        "quadrature_error_estimate": 4.3559074760675057e-11
+      },
+      "evidence_scope": "无限端测试形状的一次积分核对；不含有限世界连接区。"
+    },
+    {
+      "id": "G03",
+      "title": "一参数最低半径与最低能",
+      "passed": true,
+      "details": {
+        "a_star": "3**(3/4)*ell/2",
+        "E_min": "24*3**(1/4)*pi**2*ell*tg",
+        "second_derivative": "32*3**(3/4)*pi**2*tg/(3*ell)"
+      },
+      "evidence_scope": "只允许半径 a 变化的子族最低点；不代表完整变分驻点。"
+    },
+    {
+      "id": "G04",
+      "title": "完整径向形变的喉部变分残差",
+      "passed": true,
+      "details": {
+        "residual_at_throat": "4*sqrt(3)/a - 40*ell**2/a**3",
+        "at_restricted_minimum": "-248*3**(3/4)/(27*ell)",
+        "equivalent_at_minimum": "-124*sqrt(3)/(9*a_star)"
+      },
+      "evidence_scope": "明确反例：该 Ellis 型空间形状在 a_star 处不是仅靠 E_bend 支撑的无源驻点。"
+    },
+    {
+      "id": "G05",
+      "title": "平板压缩构型的空间曲率为零",
+      "passed": true,
+      "details": {
+        "metric": "diag(s(x)^2,1,1)",
+        "nonzero_riemann_components": []
+      },
+      "evidence_scope": "s>0 的指定测试区域；不等于所有局域球形压缩泡均零能。"
+    },
+    {
+      "id": "G06",
+      "title": "示例几何动能的移动壁惯量",
+      "passed": true,
+      "details": {
+        "profile": "6*u^5-15*u^4+10*u^3",
+        "Q": "10/7",
+        "M_g": "80*area*rho*(1 - 1/sqrt(c))**2/(7*delta)",
+        "large_C_limit": "80*area*rho/(7*delta)",
+        "metric_contraction_residual": "0"
+      },
+      "evidence_scope": "条件采用 T_g^test 并强制保持轮廓；不是自由传播解。"
+    },
+    {
+      "id": "G07",
+      "title": "均匀压缩时粒子动能与几何功率",
+      "passed": true,
+      "details": {
+        "K": "pi^2/(2*m*s(t)^2)",
+        "identity_residual": "0"
+      },
+      "evidence_scope": "无自旋、无其他势、给定均匀时变度量；共轭动量保持，压缩增加动能。"
+    },
+    {
+      "id": "G08",
+      "title": "平板平直子模型缺少自行平移恢复机制",
+      "passed": true,
+      "details": {
+        "kinetic_reduced": "2*area*rho*Derivative(y(t), t)**2",
+        "Euler_Lagrange_residual": "4*area*rho*Derivative(y(t), (t, 2))"
+      },
+      "evidence_scope": "沿此平直子族自由真空方程是 y_tt=0；非平凡紧支撑移动轮廓一般不是解。"
+    },
+    {
+      "id": "G09",
+      "title": "圆柱喉道段静态能",
+      "passed": true,
+      "details": {
+        "E_cylinder": "8*pi*Lw*tg*(a**2 + 2*ell**2)/a**2"
+      },
+      "evidence_scope": "仅圆柱段，不含两端接头；不决定 Lw 与外部洞口距离的关系。"
+    },
+    {
+      "id": "G10",
+      "title": "固定几何端点输运的反应冲量",
+      "passed": true,
+      "details": {
+        "delta_K_plus_delta_U": -4.440892098500626e-16,
+        "transported_pair_momentum_residual": 2.7292311848390157e-16,
+        "reverse_error": 1.3877787807814457e-17
+      },
+      "evidence_scope": "给定等距输运与固定几何的局部能量检查；不证明动态几何事件的全局 Noether 荷闭合。"
+    },
+    {
+      "id": "G11",
+      "title": "主动功率和源储能抵消",
+      "passed": true,
+      "details": {
+        "identity_residual": "0"
+      },
+      "evidence_scope": "目标切空间内用 h(F,v) 计功的代数恒等式；不包含未定义的主动几何执行器。"
+    },
+    {
+      "id": "G12",
+      "title": "跨喉道径向引力与潮汐标度",
+      "passed": true,
+      "details": {
+        "radial_acceleration": "G*M*(-1/(offset + r)**2 + lG**(-2))",
+        "radial_derivative": "2*G*M/(offset + r)**3"
+      },
+      "evidence_scope": "唯一有效径向路径 d=r+offset<lG 的集中源近似，不是完整地球场。"
+    },
+    {
+      "id": "G13",
+      "title": "条件二次模态的高波数群速度",
+      "passed": true,
+      "details": {
+        "limit_vgroup_over_k": "2*sqrt(B4)/sqrt(A)"
+      },
+      "evidence_scope": "另设二次动力学后的结论；不是未光滑化 K 范数的已得色散关系，也不是信号前沿定理。"
+    },
+    {
+      "id": "G14",
+      "title": "距离核的路径重复不变性",
+      "passed": true,
+      "details": {
+        "single_pair_energy": -0.32,
+        "same_pair_duplicate_route_energy": -0.32,
+        "incorrect_route_sum": -0.64
+      },
+      "evidence_scope": "演示所选计数约定；等长路径的方向分支仍未由该测试解决。"
+    }
+  ]
+}
