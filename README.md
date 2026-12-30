@@ -21,7 +21,7 @@
 ## 候选世界
 
 - [正式候选池](docs/design/candidates/README.md)
-- [候选 001：织隙 / particle_kernel_v1.0](docs/design/candidates/001_zhixi/particle_kernel_v1.0.md)（2026-12-27 入池；首个获设计者认可的有意思的候选，待后续验收）
+- [候选 001：织隙 / particle_kernel_v1.1](docs/design/candidates/001_zhixi/particle_kernel_v1.1.md)（2026-12-27 入池，2026-12-30 更新至 v1.1，待后续验收）
 
 ### 历史候选归档
 

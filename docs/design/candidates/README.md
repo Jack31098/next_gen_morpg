@@ -4,8 +4,14 @@
 
 | 编号 | 候选 | 内部版本 | 状态 |
 | --- | --- | --- | --- |
-| 001 | [织隙](001_zhixi/particle_kernel_v1.0.md) | particle_kernel_v1.0 | 2026-12-27：设计者认可为首个有意思的候选；待进一步验证 |
+| 001 | [织隙](001_zhixi/particle_kernel_v1.1.md) | particle_kernel_v1.1 | 2026-12-27 入池，2026-12-30 更新，待进一步验证 |
 
 候选 001 的讨论与设计阶段暂不考虑可计算性。此状态不是通过元设计 v1.0 全部验收要求的声明。既有元设计规范、历史候选与其他讨论仍保留原路径，不因候选入池而替换。
 
 每个后续候选使用独立目录，保留规格、基线、实验代码与结果（如有），以便独立比较和复核。候选入池不等于选定最终世界。
+
+## 001 织隙的版本与验证
+
+- [v1.1 发布说明](001_zhixi/README_v1.1.md)与[完整发布包](001_zhixi/particle_kernel_v1.1_release.zip)介绍了动态空间几何、移动压缩构型、虫洞与拓扑事件的设计。
+- [几何检查脚本](001_zhixi/particle_kernel_v1.1_support/geometry_checks.py)及[发布时的结果](001_zhixi/particle_kernel_v1.1_support/geometry_checks.json)涵盖 14 项代数与静态检查，未验证完整世界的动力学演化。
+- [v1.0 原版](001_zhixi/particle_kernel_v1.0.md)保留不变。复现[原始补丁](001_zhixi/particle_kernel_v1.0_to_v1.1.patch)时请使用发布包内的 v1.0，它比仓库中的原版多一个末尾空行。
