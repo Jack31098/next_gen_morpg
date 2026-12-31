@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>现场实验 · 弯谷磨坊与水埠衡台</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f4eb;color:#183f3b;font:15px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+main{width:min(1100px,95%);margin:clamp(12px,3vh,32px) auto 32px}
+header,nav,hgroup,button,.identity{display:flex;align-items:center}
+header{justify-content:space-between;padding:0 2px 14px;gap:10px}
+.identity{gap:12px}
+#seal{width:44px;height:44px;color:#b95e38}
+hgroup{gap:16px}
+h1{font:bold 32px/1.4 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.07em;margin:0}
+small{font-size:13px;color:#85684b;letter-spacing:.1em;border-left:1px solid #cbbba2;padding-left:16px}
+button,summary{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{border:1px solid #c8cebf;background:transparent;border-radius:12px;padding:9px 17px;gap:7px;justify-content:center;white-space:nowrap;transition:.15s}
+button svg,summary svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button:hover{background:#e8ecdf}button:disabled{opacity:.45;cursor:default}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #bc7449;outline-offset:3px}
+#reset{font-size:14px}
+figure{position:relative;overflow:hidden;border-radius:20px;margin:0;background:#d2e5df;box-shadow:0 2px 8px #1737330b}
+canvas{display:block;width:100%;height:clamp(380px,min(65vh,65vw),680px);touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none}
+nav{gap:10px;margin-top:16px}
+nav p{margin:0 auto 0 2px;font-size:16px;color:#294e47}
+nav .dark{background:#1e514a;color:#fffdf0;border-color:#1e514a}
+nav .dark:hover{background:#2d6b61}
+nav .dark:disabled{background:#768785;border-color:#768785}
+details{border-top:1px solid #d7d6c7;margin:18px 2px 0;color:#53635a;font-size:14px}
+summary{display:flex;align-items:center;gap:7px;list-style:none;padding:13px 0;color:#4b695f;width:max-content}
+summary::-webkit-details-marker{display:none}details[open] summary svg{transform:rotate(180deg)}
+article{max-width:820px;padding-bottom:20px}article p{margin:0 0 10px}strong{color:#1b5046}
+@media(max-width:760px){
+ main{width:94%}header{padding-bottom:11px}h1{font-size:25px}hgroup{display:block}small{border:none;padding:0;display:block;font-size:11px}#seal{width:36px;height:36px}.identity{gap:8px}
+ figure{border-radius:15px}canvas{height:clamp(305px,min(56vh,109vw),525px)}
+ nav{flex-wrap:wrap;gap:10px;margin-top:12px}
+ nav p{width:100%;font-size:14px}nav button{flex:auto;font-size:14px}
+ button{padding:8px 11px}details{margin-top:14px}summary{font-size:13px}}
+@media(max-height:500px) and (orientation:landscape){main{margin-top:5px}canvas{height:65vh;min-height:225px}header{padding-bottom:5px}h1{font-size:22px}#seal{width:28px}nav{margin-top:6px}nav p{width:auto}small{display:none}button{font-size:13px!important;padding:4px 10px}}
+[hidden]{display:none!important}
+.choose{display:flex;gap:7px;margin:0 0 12px}
+.choose button{border-color:transparent;font-weight:500;font-size:14px;padding:6px 15px}
+.choose [aria-pressed=true]{background:#deeadf;color:#124d42;border-color:#c2dacb;font-weight:650}
+@media(max-width:760px){.choose{gap:4px;margin-bottom:9px}.choose button{font-size:13px;flex:1;padding:5px 7px}nav p{width:100%}#sceneB nav{gap:5px}#sceneB nav button{font-size:13px;padding:8px 7px}}
+</style>
+<main>
+<header><div class="identity">
+<svg id="seal" aria-hidden="true" viewBox="0 0 44 44"><rect x="1" y="1" width="42" height="42" rx="10" fill="currentColor"/><g fill="none" stroke="#fbf2d8" stroke-width="2.3" stroke-linecap="round"><path d="M10 15H34M14 19H30M22 10v14M10 27q6-4 12 0t12 0M10 32q6-4 12 0t12 0"/></g></svg>
+<hgroup><h1>水埠衡台</h1><small>层序界 · 折接实验</small></hgroup></div>
+<button id="reset"><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></svg>复位</button></header>
+<section class="choose" aria-label="场景">
+<button id="flour" aria-pressed="true">01　弯谷磨坊</button><button id="balance" aria-pressed="false">02　水埠衡台</button>
+</section>
+<figure><canvas id="scene" tabindex="0" aria-label="水埠上的活动衡台。左右键移动下方黄铜挡板，按住 Shift 再用左右键移动货箱。"></canvas></figure>
+<section id="sceneB">
+<nav><p>沿轨道拖动<strong>青色矿石</strong>，让谷粒落进红圈。</p>
+<button id="switch" class="dark">去乙坊</button><button id="lift">抬高轨道</button><button id="over">俯看</button></nav>
+<details><summary>展开实验说明与复算条件 ▾</summary>
+<article>
+<p><strong>先留意落点。</strong>甲乙两坊的谷粒一开始几乎落在同一处。分别试着把矿石向落料线挪一点，观察新落点。等谷粒进了槽，抬高轨道，看看原先的摆位还管不管用。红圈内缘亮绿时有谷粒入槽，圈外落痕会短暂保留。选中画面后，也可按左右键微调。</p>
+<p><strong>这是一条独立试采样的虚构规律。</strong>设 r 为从矿石指向谷粒的向量，v 为谷粒速度。谷粒受到的额外加速度为 12 max(0, 1 − |r|² / 0.64) (r × v)，各量用米、秒计，系数 12 的单位为每米每秒。作用半径 0.8 米。这个加速度垂直于速度，只改变方向。轨道支架与外界承担反力和力矩，画面里的矿石是单个作用中心的示意。</p>
+<p><strong>复算。</strong>东、北、上为三个正方向。谷粒从 (0, 0, 2) 静放，重力加速度为 9.8 m/s²。以料口正下方为原点，槽心在东 54、北 19 厘米，内半径 5 厘米。矿石起始高度 1 米，升高后 1.15 米。甲坊沿正北轨道，初始距离 20 厘米。乙坊沿北偏西 14.6° 的轨道，初始距离 58.9 厘米。只要落点中心通过槽口就算接住。</p>
+<p><strong>证据边界。</strong>按不超过 0.0005 秒的步长先更新速度再更新位置，落地时插值。每粒分别计算，不含互撞、风、矿石和夹具的实体碰撞或后续堆积。颗粒与矿石的图形为便于观察略有放大。未验证连续料流、自然矿群或玩家体验。</p></article></details></section>
+<section id="sceneA" hidden>
+<nav><p>拖动下方的<strong>黄铜挡板</strong>，试着把木台调平。货箱也能拖动。</p>
+<button id="mirror" class="dark"><svg viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg>货箱换边</button>
+<button id="load"><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M8 4.5l9 5"/></svg><span>卸下货箱</span></button></nav>
+<details><summary>拆开看原理与实验边界<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+<article>
+<p><strong>做个对照。</strong>卸下货箱，分别把同一块挡板移到两端，注意台面的倾斜。再把货箱装回去，试着换到另一侧。木台正中的气泡管可以用来判断是否水平。</p>
+<p><strong>作用怎样传过来？</strong>底部滑带在向上的 P/Q 接面上滑动，隔空推动台底的 R 材料。黄铜挡板拦住正上方的作用。即使被挡住的面积一样，力落在转轴两侧的位置变了，转动就会不同。</p>
+<p><strong>计算条件。</strong>取《层序界》v0.2 第 3 节的固态 R-00。沿 1.64 米宽、0.10 米深的作用带积分。每小块未遮挡投影面积 ΔA 产生的竖直力为 ΔF = 1000 ΔA max(0, 1 − d/1 m) (u − w)，均取国际单位。d 是到台底的竖直间距，u = 0.80 m/s 为滑带速度，w = xω 为台底受力点的竖直速度，x 为相对转轴的水平坐标。力矩为 xΔF。滑带由外部动力维持，基座承受反力。折接损耗以热的形式进入接面，假定外部散热足以维持工况。挡板宽 0.56 米，遮挡时不响应折接。支柱设在滑带后方，前方的导轨和把手也在作用带之外。</p>
+<p><strong>简化范围。</strong>台板绕距滑带 0.62 米的固定横轴转动，厚 0.11 米。台板自身重心在轴上，转动惯量 1.0 kg·m²。货箱按 1.1 千克集中质量计算，重心离板中面 0.215 米，重力加速度 10 m/s²。以右侧抬起为正，轴转角 θ 用弧度计。轴上扭簧和阻尼给出 −6.5θ − 1.8ω 牛·米的力矩，转动限位为 ±15°。转角改变每处的间距 d = 0.62 − 0.055 / cos θ + x tan θ，角速度又通过 w 改变滑差。拖动或换货由外力完成，忽略装卸冲击。只算这套装置的单轴运动，假设材料保持固态，不模拟加工、升温和轴外运动。</p>
+<p>键盘操作时先选中画面，用左右键移动挡板，按住 Shift 再用左右键移动货箱。</p>
+</article></details>
+</section></main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), c=el('scene'),ctx=c.getContext('2d'),back=document.createElement('canvas');
+const {sin,cos,sqrt,PI,min,max,abs}=Math,clamp=(v,a,b)=>min(b,max(a,v));
+let cargo=.61,loaded=true,mask=0,angle=-.177,rate=0,phase=0;
+const HINGE=.62,HALF=.055,MAX=PI/12;
+function tick(dt){
+  const C=cos(angle), S=sin(angle), mass=loaded?1.1:0, I=1+mass*(cargo*cargo+.215**2);
+  let torque=-mass*10*(cargo*C-.215*S)-6.5*angle-1.8*rate;
+  // Gaussian quadrature over both open intervals. All rays intersect the underside in the permitted angle range.
+  for(const [a,b] of [[-.82,mask-.28],[mask+.28,.82]]){
+    const center=(a+b)/2,half=(b-a)/2;
+    for(const t of [-.7745966692414834,0,.7745966692414834]){
+      const x=center+half*t,d=HINGE-HALF/C+x*S/C,w=x*rate;
+      torque+=x*1000*.10*half*(t===0?8/9:5/9)*max(0,1-d)*(.8-w)
+    }
+  }
+  rate+=torque*dt/I;angle+=rate*dt;
+  if(abs(angle)>MAX){angle=clamp(angle,-MAX,MAX);rate=0}
+  phase=(phase+dt*.8)%.035
+}
+let W,H,DPI,k,base,pen=ctx,seed=2;
+const rand=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);
+function fillRect(x,y,w,h,s){pen.fillStyle=s;pen.fillRect(x,y,w,h)}
+function poly(pts,col,edge,weight=1){
+  pen.beginPath();pts.forEach(([x,y],i)=>i?pen.lineTo(x,y):pen.moveTo(x,y));
+  if(col){pen.closePath();pen.fillStyle=col;pen.fill()}
+  if(edge){pen.strokeStyle=edge;pen.lineWidth=weight;pen.stroke()}
+}
+function line(a,b,col,width=1){poly([a,b],null,col,width)}
+function oval(x,y,rx,ry,color){pen.fillStyle=color;pen.beginPath();pen.ellipse(x,y,rx,ry,0,0,2*PI);pen.fill()}
+function grad(y1,y2,...colors){let g=pen.createLinearGradient(0,y1,0,y2);colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));return g}
+function river(){
+  pen=back.getContext('2d');pen.setTransform(DPI,0,0,DPI,0,0);seed=108;
+  const water=H*.356,deck=base-.217*k;
+  fillRect(0,0,W,water+1,grad(0,water,'#9dcbd0','#ebead1','#ffe4b6'));
+  const sx=W*.77,sy=H*.128,sr=H*.055,halo=pen.createRadialGradient(sx,sy,0,sx,sy,sr*3.1);
+  halo.addColorStop(0,'#fff1bd');halo.addColorStop(1,'#fff1bd00');fillRect(0,0,W,water,halo);
+  oval(sx,sy,sr,sr,'#fff6cf');
+  for(let i=0;i<56;i++){let x=W*rand(),y=H*(.05+rand()*.21);oval(x,y,(.006+.073*rand())*W,.002*H*(1+rand()*3),'#fff9d855')}
+  for(let i=0;i<5;i++){
+    const col=['#b5c7b8','#94b8ae','#6d9e98','#54847d','#366d66'][i],path=[[0,water+2]];
+    let v=0;
+    for(let j=0;j<=420;j++){
+      const t=j/420;v=.88*v+(rand()-.5)*.012;
+      let h=(.32+.40*abs(t-.58)+.135*sin(t*17+i*4)+.135*cos(t*29-i*2)+.045*sin(t*63+i))*(1-i*.14);
+      h+=.10*sin(i*9+t*11)+.04*cos(i*8+t*26)+v;
+      if(i>=3)h-=.225;
+      const y=water-max(-.01,h)*H*.39;
+      path.push([t*W,y]);
+      if(i>=2&&y<water&&rand()>.23){let a=(.003+rand()*.021)*H;poly([[t*W-a*.31,y+3],[t*W,y-a],[t*W+a*.31,y+3]],col)}
+    }
+    path.push([W,water+4]);poly(path,col);
+    fillRect(0,0,W,water,grad(water-H*.21,water,'#f7edca00','#f7edca24','#f7edca96'))
+  }
+  for(let i=0;i<5;i++){const x=W*(.14+.022*i), y=H*(.084+.026*sin(i*1.4)),r=(.008+.005*rand())*H;
+    poly([[x-r,y-r*.33],[x-r*.4,y-r*.21],[x,y+r*.15],[x+r*.35,y-r*.32],[x+r*.83,y-r*.6]],null,'#425a53',max(1,H*.002))}
+  fillRect(0,water,W,deck-water+1,grad(water,deck,'#c4d9c6','#83b8af','#4e9791','#347f7e'));
+  for(let i=0;i<750;i++){
+    let x=rand()*W,t=rand(),y=water+t*(deck-water),inSun=abs(x-sx)<(.04+.08*rand())*W;
+    fillRect(x,y,(.003+rand()*.034)*W,(.0006+.003*rand())*H,inSun?'#ffeabd88':rand()>.5?'#e5f1df66':'#225c5d32');
+  }
+  // Two lateen sails and a dark hull
+  function sail(x,y,r){
+    oval(x,y+1,r*.65,r*.055,'#f8e8b999');
+    poly([[x-r*.6,y-r*.14],[x+r*.55,y-r*.12],[x+r*.37,y],[x-r*.38,y]],'#425f54');
+    line([x-r*.04,y],[x-r*.04,y-r*1.1],'#6d5e45',r*.027);
+    poly([[x,y-r*.98],[x+r*.35,y-r*.7],[x+r*.44,y-r*.27],[x,y-r*.15]],'#d89050');
+    poly([[x-r*.08,y-r*.89],[x-r*.39,y-r*.31],[x-r*.08,y-r*.19]],'#ffe4a5');
+    for(let i=0;i<4;i++)line([x,y-r*(.28+.16*i)],[x+r*(.41-.02*i),y-r*(.34+.11*i)],'#8e613e',r*.018);
+  }
+  sail(W*.12,water+.062*H,min(.102*H,.104*W));
+  sail(W*.90,water+.029*H,.046*H);
+  // Wooden platform in perspective
+  fillRect(0,deck,W,H-deck,grad(deck,H,'#ba8e61','#9f6e47'));
+  let y=deck,idx=0;
+  while(y<H){
+    let hi=(.053+.006*idx)*H;
+    fillRect(0,y,W,hi,['#c08d58','#c59763','#b68859','#c69a6c'][idx%4]);
+    fillRect(0,y,W,hi,grad(y,y+hi,'#ffe3a743','#ffe3a700','#593c2636'));
+    for(let j=0;j<46;j++){
+      let x=rand()*W,yy=y+rand()*hi;
+      oval(x,yy,rand()*.16*W,.0003*H+rand()*.00145*H,rand()>.4?'#84503136':'#ffdf9a44')
+    }
+    line([0,y],[W,y],'#674e36',.004*H);
+    line([0,y+2],[W,y+2],'#e9b97c',1);
+    let x=W*(idx%2?.19:.83);line([x,y],[x+(x-W*.5)*.12,y+hi],'#65482f',2);
+    for(let s of [-1,1])oval(x+s*.022*W,y+.5*hi,.005*H,.0027*H,'#655342');
+    idx++;y+=hi;
+  }
+  function post(x,y,r){
+    fillRect(x-r,y-2.6*r,2*r,3*r,'#785640');
+    for(let j=0;j<12;j++)fillRect(x-r+rand()*2*r,y-2.6*r,.09*r,3*r,'#49312b44');
+    oval(x,y-2.6*r,r,r*.38,'#ce9a67');
+    oval(x,y-2.6*r,r*.67,r*.24,'#9f7249');
+    oval(x,y-2.6*r,r*.53,r*.18,'#dab07c');
+    for(let j=0;j<4;j++){
+      let ys=y-1.8*r+j*r*.22;
+      pen.beginPath();pen.moveTo(x-r*1.08,ys);pen.quadraticCurveTo(x,ys+r*.54,x+r*1.08,ys);
+      pen.lineWidth=.24*r;pen.strokeStyle='#73543b';pen.stroke();pen.lineWidth=.16*r;pen.strokeStyle='#d7ab70';pen.stroke()
+    }
+  }
+  for(let x of [0,W]){
+    post(x+(x?-1:1)*.035*W,deck+.002*H,.051*H);
+    for(let j=0;j<40;j++){
+      let len=H*(.016+.16*rand()),dx=(x?-1:1)*W*rand()*.105;
+      poly([[x,H],[x+dx*.5,H-len*.69],[x+dx,H-len],[x+dx*.61,H-len*.63],[x+(x?-1:1)*H*.033,H]],['#264f43','#537441','#79934e','#a8a94f'][j%4])
+    }
+  }
+  pen=ctx;
+}
+const tilt=.315,ca=cos(tilt),sa=sin(tilt);
+function proj(x,y,z){const f=k*6/(6-y*sa-z*ca);return [W/2+x*f,base+(z*sa-y*ca)*f]}
+function rot(x,y,z){return proj(x*cos(angle)-y*sin(angle),HINGE+x*sin(angle)+y*cos(angle),z)}
+function box(p,x0,x1,y0,y1,z0,z1,top,face,edge='#382f25',side='#7b4f2c'){
+  const a=p(x0,y1,z0),b=p(x1,y1,z0),d=p(x0,y1,z1),e=p(x1,y1,z1),f=p(x0,y0,z1),g=p(x1,y0,z1);
+  const t=max(.45,k*.003);
+  if(x0>0)poly([a,d,f,p(x0,y0,z0)],side,edge,t);
+  if(x1<0)poly([b,e,g,p(x1,y0,z0)],side,edge,t);
+  poly([a,b,e,d],top,edge,t);poly([d,e,g,f],face,edge,t);
+}
+function bolt([x,y],r){oval(x,y,r,r,'#533720');oval(x,y-r*.1,.78*r,.78*r,'#deb16b');oval(x-r*.18,y-r*.35,.36*r,.24*r,'#fff4bd')}
+function rig(){
+  // Foot, driven belt, masking carriage
+  const l=k*.003,C=cos(angle),S=sin(angle),s=mask;
+  oval(W/2,base+.16*k,k*1.15,k*.122,'#442b235a');
+  box(proj,-.969,.969,-.147,-.052,-.32,.32,'#bc8755','#795037','#533420');
+  // stationary rear bearing outside the ray bundle
+  poly([proj(-.166,-.052,-.26),proj(-.05,HINGE,-.26),proj(.05,HINGE,-.26),proj(.166,-.052,-.26)],'#2b5654','#203738',l*2);
+  // Cantilever axle carried by a pedestal behind the active strip
+  const z=-.208;
+  poly([proj(-.123,-.052,z),proj(-.062,HINGE,z),proj(.062,HINGE,z),proj(.123,-.052,z)],'#1a4445','#112f2f',l*2);
+  poly([proj(-.083,-.052,z),proj(-.037,HINGE,z),proj(.037,HINGE,z),proj(.083,-.052,z)],'#3c7168');
+  box(proj,-.91,.91,-.051,-.015,-.22,.22,'#296760','#1b4444');
+  box(proj,-.82,.82,-.016,0,-.05,.05,'#174344','#163331');
+  for(let z=-.05+phase;z<.05;z+=.035)line(proj(-.817,0,z),proj(.817,0,z),'#64c5ad',2*l);
+  for(let x of [-.86,.86])box(proj,x-.026,x+.026,-.04,.021,-.18,.18,'#ffc773','#ba7541');
+  box(proj,-.858,.858,-.019,-.008,.19,.225,'#b48a53','#784b2b');
+  for(let i=-8;i<=8;i++)line(proj(i*.1,-.019,.226),proj(i*.1,i%2===0?-.049:-.035,.226),'#f6d89a',1.2*l);
+  // Board, veneer and exposed line of R
+  box(rot,-.942,.942,-HALF,HALF,-.185,.185,'#d9a665','#aa6034','#5b402c');
+  for(let zz of [-.09,0,.095])line(rot(-.94,HALF,zz),rot(.94,HALF,zz),'#8b532c',l);
+  for(let i=0;i<4;i++)line(rot(-.934,.045-i*.022,.186),rot(.934,.045-i*.022,.186),['#f0b566','#874824','#ce7b44','#764729'][i],l);
+  box(rot,-.942,.942,-HALF,-.033,.185,.192,'#63cdb7','#227c76','#163f40');
+  for(const x of [-.892,-.72,.72,.892]){
+    poly([rot(x-.026,HALF,-.185),rot(x+.026,HALF,-.185),rot(x+.026,HALF,.197),rot(x-.026,HALF,.197)],'#efbf6d','#664922',l);
+    poly([rot(x-.026,HALF,.197),rot(x+.026,HALF,.197),rot(x+.026,-HALF,.197),rot(x-.026,-HALF,.197)],'#355753','#2f4441',l);
+    bolt(rot(x,.012,.198),.011*k)
+  }
+  const [cx,cy]=proj(0,HINGE,.253);
+  for(const [r,s] of [[.092,'#172e32'],[.082,'#bf7935'],[.075,'#e9b964'],[.052,'#75512f'],[.044,'#204f4c']])oval(cx,cy,k*r,k*r*ca,s);
+  bolt([cx,cy],.022*k);
+  // Spirit level resting on the bearing
+  ctx.save();ctx.translate(cx,cy+.145*k);ctx.rotate(-angle);
+  ctx.beginPath();ctx.arc(-.096*k,0,.027*k,PI/2,3*PI/2);ctx.arc(.096*k,0,.027*k,-PI/2,PI/2);ctx.closePath();ctx.fillStyle='#184743';ctx.fill();ctx.strokeStyle='#bb8b44';ctx.lineWidth=2*l;ctx.stroke();
+  oval(k*clamp(S*.55,-.094,.094),0,.022*k,.017*k,'#e1f5c1');
+  for(let a of [-.032,.032])line([a*k,-.024*k],[a*k,.024*k],'#f5d175',l*1.5);
+  ctx.restore();
+  // Rail carriage runs in front of the upright. Its plate is the only occluder inside the active strip.
+  box(proj,s-.28,s+.28,.11,.139,-.109,.128,'#ffc84e','#ac6033','#704025');
+  box(proj,s-.28,s+.28,.102,.139,.126,.312,'#ebad49','#9a5527','#6c4425');
+  box(proj,s-.28,s+.28,-.025,.137,.307,.355,'#ffdb73','#864722','#673921');
+  box(proj,s-.263,s+.263,-.014,.127,.354,.361,'#ffe99d','#e79638','#915219');
+  for(let j of [-1,1])bolt(proj(s+j*.222,.056,.363),k*.015);
+  for(let j=-3;j<=3;j++)box(proj,s+j*.033-.007,s+j*.033+.007,.019,.093,.365,.37,'#ffdda0','#fff0b8','#98521b');
+  if(loaded)crate();
+}
+function crate(){
+  const s=cargo,l=k*.003,q=.159,t=.055,b=t+.32;
+  box(rot,s-q,s+q,t,b,-.135,.135,'#eeaa6f','#ac452a','#582d1f','#90371f');
+  for(let j=0;j<4;j++){
+    line(rot(s-q,t+.035+j*.077,.136),rot(s+q,t+.035+j*.077,.136),'#853621',l*1.4);
+    line(rot(s-q,t+.042+j*.077,.136),rot(s+q,t+.042+j*.077,.136),'#d05e36',l);
+  }
+  for(let side of [-1,1]){
+    let x=s+side*.124;
+    poly([rot(x-.019,b+.005,-.139),rot(x+.019,b+.005,-.139),rot(x+.019,b+.005,.148),rot(x-.019,b+.005,.148)],'#fed09a','#80431d',l);
+    poly([rot(x-.019,b,.148),rot(x+.019,b,.148),rot(x+.019,t,.148),rot(x-.019,t,.148)],'#eeb66e','#80431d',l);
+    for(let h of [t+.03,b-.03])bolt(rot(x,h,.149),k*.009);
+  }
+  for(let h of [t+.018,b-.018])box(rot,s-q,s+q,h-.018,h+.018,.136,.14,'#ffbd80','#d77c4d','#863c24');
+  poly([rot(s-.077,.215,.145),rot(s,.291,.145),rot(s+.077,.215,.145),rot(s,.138,.145)],'#ffd897','#f7bc67',l);
+  poly([rot(s-.037,.205,.146),rot(s,.252,.146),rot(s+.037,.205,.146),rot(s,.178,.146)],'#a0422a');
+}
+let mill=true,site=0,dist=.2,rise=false,high=false,stones=[],marks=[],elapsed=0,release=0,grab=0,since=0
+const projScale=()=>min(W/(high?1.87:2.14),H/(high?1.98:2.94));
+const elev=()=>high?1.14:.56, az=.685;
+function view(x,y,z=0){
+ const a=elev(),m=projScale();
+ return [W*.5+(x*cos(az)-y*sin(az))*m,H*.5+m*((high ? .838 : 1.198)-z*cos(a)-(x*sin(az)+y*cos(az))*sin(a))];
+}
+const rock=(d=dist)=>[-d*sin(site*.2548180708),d*cos(site*.2548180708),rise?1.15:1];
+function advance(dt){
+ let [X,Y,Z]=rock(),t0=elapsed;elapsed+=dt;
+ if(t0>=release-1e-10){stones.push([0,0,2,0,0,0]);release+=.024}
+ for(let j=stones.length-1;j>=0;j--){
+   const p=stones[j],x=p[0]-X,y=p[1]-Y,z=p[2]-Z,u=p[3],v=p[4],w=p[5],a=12*max(0,1-(x*x+y*y+z*z)/.64);
+   p[3]+=dt*a*(y*w-z*v);p[4]+=dt*a*(z*u-x*w);p[5]+=dt*(a*(x*v-y*u)-9.8);
+   p[0]+=p[3]*dt;p[1]+=p[4]*dt;p[2]+=p[5]*dt;
+   if(p[2]<=0){
+     const tx=p[0]-p[2]*p[3]/p[5],ty=p[1]-p[2]*p[4]/p[5];
+     const caught=Math.hypot(tx-.54,ty-.19)<=.05;
+     marks.push([tx,ty,elapsed,caught]);stones.splice(j,1)
+   }
+ }
+ while(marks.length&&elapsed-marks[0][2]>1.3)marks.shift()
+}
+function millTick(t){
+ let n=Math.ceil(t*2000);for(let i=0;i<n;i++)advance(t/n)
+}
+function prep(){
+  stones=[];marks=[];release=elapsed=0;dist=site ? .589 : .2;rise=false;drag=null;pid=-1;millTick(1)
+}
+function showMill(){
+  let size=projScale(),l=max(.7,.004*size),P=view,A=elev();
+  const wood='#613e2c';
+  function board(a,b,c,d,z,col,edge=wood){
+    poly([P(a,c,z),P(b,c,z),P(b,d,z),P(a,d,z)],col,edge,l)
+  }
+  function beam(p,q,w,col='#b67339'){
+    line(p,q,'#563b30',w*size+2*l);
+    line(p,q,col,w*size);line(p,q,'#ffe79877',w*size*.33)
+  }
+  function dot(x,y,z,r,s){let [a,b]=P(x,y,z);oval(a,b,size*r,size*r*sin(A),s)}
+  function peg(x,y,h){
+    beam(P(x,y,0),P(x,y,h),.067);dot(x,y,h,.04,'#ffcc74')
+  }
+  // Raised deck in the same orthographic view as the falling particles.
+  let a=P(-.51,-.47),b=P(1.08,-.47),cc=P(-.51,.89);
+  for(let p of [[-.45,-.42],[1,-.42],[-.45,.8]])beam(P(...p,-.7),P(...p,-.03),.086,'#64503c')
+  poly([a,b,P(1.08,-.47,-.089),P(-.51,-.47,-.089)],'#995e32',wood,l)
+  poly([a,cc,P(-.51,.89,-.089),P(-.51,-.47,-.089)],'#734426',wood,l)
+  for(let i=0;i<8;i++){
+    let y=-.47+i*.17;board(-.51,1.08,y,y+.17,0,['#c78449','#d09458','#dc9f5e','#d69658'][i%4]);
+    line(P(-.5,y+.014),P(1.07,y+.014),'#ffd37add',l*2);
+    for(let j=0;j<5;j++){
+      let x=-.42+((j+i*3)*.31)%1.25;line(P(x,y+.04+j*.021),P(x+.149,y+.04+j*.021),'#9e623266',l*1.25)
+    }
+    for(let x of [-.44,1.01])dot(x,y+.085,0,.009,'#69452d')
+  }
+  dot(0,0,0,.13,'#5b302942')
+  // Stationary collection aperture cut into deck.
+  let good=marks.length>0&&marks[marks.length-1][3]
+  for(let [r,col] of [[.099,'#632a1d'],[.092,'#b43f24'],[.072,'#ea6749'],[.056,good?'#cdf795':'#fac082'],[.05,'#3e251e']])dot(.54,.19,0,r,col)
+  for(let i=0;i<8;i++)dot(.54+.082*cos(PI*i/4),.19+.082*sin(PI*i/4),0,.006,'#ffce82')
+  // Grain trails show actual past landings. Ripples at the rim confirm a catch.
+  let ripple=1;
+  for(let [x,y,t,ok] of marks){
+    let age=elapsed-t;
+    if(ok){ripple=min(ripple,age);continue}
+    let [sx,sy]=P(x,y);ctx.globalAlpha=max(0,1-age/1.25)
+    oval(sx,sy,.022*size,.017*size,'#8e411b');oval(sx,sy-.005*size,.015*size,.011*size,'#ffe491')
+  }
+  ctx.globalAlpha=1
+  if(ripple<.35){
+    let [px,py]=P(.54,.19),rr=size*(.105+.065*((elapsed*2)%1));ctx.beginPath();ctx.ellipse(px,py,rr,rr*sin(A),0,0,2*PI);
+    ctx.strokeStyle='rgba(212,255,173,'+(1-(elapsed*2)%1)+')';ctx.lineWidth=l*4;ctx.stroke()
+  }
+  // The bracket holds the mineral. It is outside the path of the stream.
+  let [x,y,h]=rock(),e=rock(.824),f=rock(.11);
+  peg(e[0],e[1],h+.032);beam(P(...e),P(...f),.043,'#36645d')
+  for(let i of [.13,.73]){
+    let pt=P(...rock(i));bolt(pt,size*.016)
+  }
+  let [j,n]=P(x,y,h),r=.105*size;
+  let U=(u,v)=>[j+r*u,n+r*v]
+  poly([U(-1,.18),U(-.76,-.69),U(-.23,-1.02),U(.65,-.78),U(1,-.05),U(.66,.76),U(-.14,1),U(-.78,.58)],'#136267','#123c44',2*l)
+  poly([U(-.99,.16),U(-.76,-.68),U(-.23,-1),U(-.31,-.09)],'#4ed1c2')
+  poly([U(-.31,-.09),U(-.23,-1),U(.65,-.78),U(.97,-.05),U(.32,.34)],'#2faaa7')
+  poly([U(-.32,-.13),U(-.23,-.98),U(.65,-.76)],'#a1f1de')
+  poly([U(-.96,.19),U(-.32,-.09),U(.32,.34),U(-.14,.98)],'#22858c')
+  poly([U(.32,.34),U(.96,-.04),U(.66,.75),U(-.14,.98)],'#194858')
+  line(U(-.75,-.65),U(-.31,-.85),'#e2fff9',l*2)
+  // Brass funnel and wooden frame
+  peg(.83,.16,2.22);beam(P(.83,.16,2.19),P(0,.115,2.19),.052);beam(P(.83,.16,1.78),P(.56,.145,2.19),.04)
+  let [ox,oy]=P(0,0,2),[tx,ty]=P(0,0,2.25),v=.19*size
+  poly([[tx-v,ty],[tx+v,ty],[ox+.034*size,oy],[ox-.034*size,oy]],'#b66230','#713b27',1.1*l)
+  poly([[tx-.7*v,ty],[tx+.14*v,ty],[ox,oy],[ox-.02*size,oy]],'#eea84e')
+  oval(tx,ty,v,v*sin(A),'#86481f');oval(tx,ty,v*.93,v*.91*sin(A),'#ffcb6c')
+  oval(tx,ty,v*.81,v*.77*sin(A),'#985130');oval(tx,ty+2*l,v*.71,v*.55*sin(A),'#edb252')
+  oval(ox,oy,.038*size,.016*size,'#552f21')
+  // Perspective-independent 2D grain glyphs positioned at their actual 3D coordinates.
+  for(let p of stones){
+    let [px,py]=P(...p),u=max(2.35,.013*size)
+    oval(px,py,u,u*1.27,'#97521e');oval(px,py-.5,u*.78,u,'#ffda65');oval(px-.18*u,py-u*.41,.44*u,.44*u,'#fffed0')
+  }
+}
+function millhit(x,y){
+  const [a,b]=view(...rock());
+  return Math.hypot(x-a,y-b)<max(27,.153*projScale())?'mineral':null
+}
+function mShift(x,y){
+ let [a,b]=view(...rock(0)),[j,n]=view(...rock(1));let u=j-a,v=n-b;
+ return ((x-a)*u+(y-b)*v)/(u*u+v*v)
+}
+
+function fit(){
+  W=c.clientWidth;H=c.clientHeight;if(!W||!H)return;DPI=min(devicePixelRatio||1,2.5);
+  for(let t of [c,back]){t.width=Math.round(W*DPI);t.height=Math.round(H*DPI)}
+  ctx.setTransform(DPI,0,0,DPI,0,0);
+  k=min(W/2.37,H/1.61);base=.5*H+.461*k;
+  river();render()
+}
+function render(){if(!W||!H)return;ctx.drawImage(back,0,0,W,H);if(mill)showMill();else rig()}
+let drag=null,offset=0,pid=-1;
+function hit(x,y){
+  if(mill)return millhit(x,y);
+  const [a,b]=proj(mask,.056,.36), [f,g]=rot(cargo,.215,.14);
+  if(abs(x-a)<k*.315&&abs(y-b)<max(28,k*.16))return'mask';
+  if(loaded&&abs(x-f)<k*.223&&abs(y-g)<k*.23)return'cargo';
+  return null
+}
+function shifter(x){return (x-W/2)/(proj(1,.056,.36)[0]-W/2)}
+function place(x){
+ let a=-.75,b=.75;
+ for(let i=0;i<18;i++){let d=(a+b)/2;if(rot(d,.215,.14)[0]<x)a=d;else b=d}return(a+b)/2
+}
+function update(evt){
+  if(drag&&evt.pointerId!==pid)return;
+  const {left,top}=c.getBoundingClientRect(),x=evt.clientX-left,y=evt.clientY-top;
+  if(drag==='mineral')dist=clamp(mShift(x,y)+offset,.13,.73);
+  if(drag==='mask')mask=clamp(shifter(x)+offset,-.54,.54);
+  if(drag==='cargo')cargo=clamp(place(x)+offset,-.75,.75);
+  c.style.cursor=drag?'grabbing':hit(x,y)?'grab':'default';
+}
+c.onpointerdown=e=>{
+  if(drag)return;
+  const {left,top}=c.getBoundingClientRect(),x=e.clientX-left,y=e.clientY-top;
+  drag=hit(x,y);if(!drag)return;
+  offset=mill?dist-mShift(x,y):drag==='mask'?mask-shifter(x):cargo-place(x);
+  pid=e.pointerId;c.setPointerCapture(pid);c.style.cursor='grabbing';e.preventDefault()
+};
+c.onpointermove=update;
+c.onlostpointercapture=c.onpointercancel=c.onpointerup=e=>{if(e.pointerId!==pid)return;drag=null;pid=-1;c.style.cursor='default'};
+c.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();
+  const d=e.key==='ArrowRight'?.015:-.015;
+  if(mill){dist=clamp(dist-d*.4,.13,.73);return}
+  if(e.shiftKey)cargo=clamp(cargo+d,-.75,.75);else mask=clamp(mask+d,-.54,.54)
+};
+function buttons(){
+ el('mirror').disabled=!loaded;
+ el('load').querySelector('span').textContent=loaded?'卸下货箱':'装上货箱'
+}
+el('load').onclick=()=>{loaded=!loaded;buttons()};
+el('mirror').onclick=()=>{cargo=abs(cargo)<.03?.61:-cargo};
+el('reset').onclick=()=>{if(mill){prep();high=false;labels();return}drag=null;cargo=.61;mask=0;loaded=true;rate=0;angle=-.177;buttons();render()};
+const originalLabel=c.getAttribute('aria-label');
+function labels(){
+ el('flour').setAttribute('aria-pressed',String(mill));el('balance').setAttribute('aria-pressed',String(!mill));
+ el('sceneA').hidden=mill;el('sceneB').hidden=!mill;
+ document.querySelector('h1').textContent=mill?(site?'弯谷磨坊 · 乙':'弯谷磨坊 · 甲'):'水埠衡台';
+ document.querySelector('small').textContent=mill?'独立试采样 · 落点与距离':'层序界 · 遮挡与力矩';
+ el('switch').textContent=site?'去甲坊':'去乙坊';el('over').textContent=high?'斜看':'俯看';el('lift').textContent=rise?'降下轨道':'抬高轨道';
+ c.setAttribute('aria-label',mill?'沿轨道拖动青色矿石或使用左右键，试着让谷粒落进红圈':originalLabel);
+ render()
+}
+el('flour').onclick=()=>{mill=true;drag=null;labels()}
+el('balance').onclick=()=>{mill=false;drag=null;labels()}
+el('switch').onclick=()=>{site=1-site;prep();labels()}
+el('lift').onclick=()=>{rise=!rise;labels()}
+el('over').onclick=()=>{high=!high;labels()}
+prep();labels();
+
+let previous=0;
+function frame(now){
+ const dt=min(.06,(now-previous)/1000);previous=now;
+ if(mill)millTick(dt);else{let n=max(1,Math.ceil(dt*240));for(let i=0;i<n;i++)tick(dt/n);}
+ render();requestAnimationFrame(frame)
+}
+new ResizeObserver(fit).observe(c);fit();requestAnimationFrame(frame);
+</script></html>
